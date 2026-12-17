@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISS Tracker</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="Map showing the live position of the ISS"></div>
+
+  <aside id="panel">
+    <header>
+      <h1>ISS Tracker</h1>
+      <span id="status" class="status">Loading orbit data…</span>
+    </header>
+
+    <section id="now">
+      <dl class="stats">
+        <div><dt>Latitude</dt><dd id="lat">–</dd></div>
+        <div><dt>Longitude</dt><dd id="lon">–</dd></div>
+        <div><dt>Altitude</dt><dd id="alt">–</dd></div>
+        <div><dt>Speed</dt><dd id="speed">–</dd></div>
+        <div><dt>Sunlight</dt><dd id="sun">–</dd></div>
+        <div><dt>Over</dt><dd id="over">–</dd></div>
+      </dl>
+      <label class="inline"><input type="checkbox" id="follow" checked> Keep map centered on the ISS</label>
+      <p class="fine" id="source"></p>
+    </section>
+
+    <section id="location">
+      <h2>Your location</h2>
+      <div class="row">
+        <label>Lat <input type="number" id="obsLat" step="0.0001" min="-90" max="90" placeholder="e.g. 39.77"></label>
+        <label>Lon <input type="number" id="obsLon" step="0.0001" min="-180" max="180" placeholder="e.g. -86.16"></label>
+      </div>
+      <div class="row">
+        <button id="geo" type="button">Use my location</button>
+        <button id="pick" type="button">Pick on map</button>
+        <button id="save" type="button" class="primary">Save</button>
+      </div>
+      <h2>Pass filters</h2>
+      <div class="row">
+        <label>Min peak height
+          <select id="minEl">
+            <option value="10">10°</option>
+            <option value="20">20°</option>
+            <option value="30">30°</option>
+            <option value="45">45°</option>
+          </select>
+        </label>
+        <label class="inline"><input type="checkbox" id="visibleOnly"> Only passes I can see</label>
+      </div>
+    </section>
+
+    <section id="passes">
+      <h2>Upcoming passes <span class="fine">(next 3 days)</span></h2>
+      <p id="nextPass" class="next"></p>
+      <ol id="passList"></ol>
+    </section>
+
+    <footer class="fine">
+      Orbit data: <a href="https://celestrak.org" target="_blank" rel="noopener">CelesTrak</a>
+      · Live check: <a href="https://wheretheiss.at" target="_blank" rel="noopener">wheretheiss.at</a>
+      · Orbit math: satellite.js
+    </footer>
+  </aside>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/satellite.min.js"></script>
+  <script src="orbit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
